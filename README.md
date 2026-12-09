@@ -8,6 +8,8 @@ The platform is designed as a modular business application platform that will al
 
 The backend follows a modular monolith architecture, with clear boundaries between platform functionality, business modules, and technical infrastructure.
 
+The CMS-Modular Platform is developed as a fully independent, standalone product. It has its own codebase, frontend, backend, database, infrastructure, and development lifecycle. It must be able to operate independently without requiring MatchIT or any other external application.
+
 ## Architecture
 
 The target architecture is organized around three main areas:
@@ -19,6 +21,8 @@ The target architecture is organized around three main areas:
 These are architectural targets. Platform Core functionality and business modules are not yet implemented in Phase 1.
 
 The architecture is intended to support multi-tenancy and centralized backend authorization.
+
+MatchIT will eventually be integrated as a platform module. This integration is explicitly planned for Phase 6, after the standalone platform has been completed, tested, and validated. MatchIT is not a dependency for developing or operating the standalone platform.
 
 ## Technology Stack
 
@@ -232,11 +236,13 @@ Use `.env.example` as the reference for the expected configuration.
 - Centralized backend authorization.
 - Explicit module boundaries and responsibilities.
 - Shared infrastructure without unnecessary coupling.
-- Incremental integration of existing applications.
+- Independent standalone platform operation.
+- Clearly defined module integration boundaries.
+- External application integration only when explicitly planned in the project roadmap.
 
 ## Development Status
 
-**Current phase:** Phase 1 – Controlled Migration
+**Current phase:** Phase 1 – Development Foundation
 
 The initial backend foundation is being prepared.
 
@@ -252,9 +258,11 @@ Current foundations include:
 - Health check endpoint.
 - Unit and end-to-end test configuration.
 
-Platform functionality and business modules will be implemented incrementally in subsequent phases.
+Platform Core functionality, authentication, authorization, business modules, and other platform capabilities will be implemented in their designated development phases.
 
-MatchIT will continue to be developed independently and will be integrated into the platform incrementally.
+The platform is being developed and validated independently of MatchIT and other external applications.
+
+MatchIT integration is planned exclusively for **Phase 6 – MatchIT Integration**. It will take place only after the standalone platform has been completed, tested, and validated. MatchIT will then be integrated as a module without making it a dependency for the standalone platform.
 
 ## License
 
