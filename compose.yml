@@ -1,0 +1,26 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: cms-modular-platform-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: cms_modular_platform
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - cms_modular_platform_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cms_modular_platform"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  cms_modular_platform_postgres_data:
